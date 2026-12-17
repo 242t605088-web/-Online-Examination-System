@@ -1,0 +1,132 @@
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Exam {
+
+    ArrayList<Question> questions = new ArrayList<>();
+
+    public Exam() {
+        loadQuestions();
+    }
+
+    void loadQuestions() {
+
+        questions.add(new Question(
+            "Which language is used for Android development?",
+            new String[]{"Java", "HTML", "CSS", "SQL"}, 1
+        ));
+
+        questions.add(new Question(
+            "Which keyword creates an object in Java?",
+            new String[]{"class", "new", "static", "void"}, 2
+        ));
+
+        questions.add(new Question(
+            "Which method is the entry point of Java?",
+            new String[]{"start()", "run()", "main()", "execute()"}, 3
+        ));
+
+        questions.add(new Question(
+            "Which collection stores dynamic elements?",
+            new String[]{"Array", "ArrayList", "String", "int"}, 2
+        ));
+
+        questions.add(new Question(
+            "Which keyword supports inheritance?",
+            new String[]{"extends", "static", "final", "import"}, 1
+        ));
+
+        questions.add(new Question(
+            "Which data type stores true or false?",
+            new String[]{"int", "float", "boolean", "char"}, 3
+        ));
+
+        questions.add(new Question(
+            "Which company originally developed Java?",
+            new String[]{"Microsoft", "Sun Microsystems",
+                          "Google", "Apple"}, 2
+        ));
+
+        questions.add(new Question(
+            "Which keyword prevents inheritance?",
+            new String[]{"public", "static", "final", "void"}, 3
+        ));
+
+        questions.add(new Question(
+            "Which operator checks equality?",
+            new String[]{"=", "==", "+", "-"}, 2
+        ));
+
+        questions.add(new Question(
+            "Which loop executes at least once?",
+            new String[]{"for", "while", "do-while", "if"}, 3
+        ));
+    }
+
+    public void startExam(Scanner sc, String studentName) {
+
+        int score = 0;
+
+        System.out.println("\n================================");
+        System.out.println(" EXAM STARTED: " + studentName);
+        System.out.println("================================");
+
+        for (int i = 0; i < questions.size(); i++) {
+
+            Question q = questions.get(i);
+
+            q.displayQuestion(i + 1);
+
+            System.out.print("Enter answer (1-4): ");
+
+            if (!sc.hasNextInt()) {
+                System.out.println("Invalid input! Question skipped.");
+                sc.next();
+                continue;
+            }
+
+            int answer = sc.nextInt();
+
+            if (answer < 1 || answer > 4) {
+                System.out.println("Invalid option! Question skipped.");
+                continue;
+            }
+
+            if (q.checkAnswer(answer)) {
+                System.out.println("Correct Answer!");
+                score++;
+            } else {
+                System.out.println("Wrong Answer!");
+            }
+        }
+
+        displayResult(score, studentName);
+    }
+
+    void displayResult(int score, String studentName) {
+
+        int total = questions.size();
+
+        double percentage = (score * 100.0) / total;
+
+        System.out.println("\n================================");
+        System.out.println("       EXAMINATION RESULT");
+        System.out.println("================================");
+
+        System.out.println("Student Name: " + studentName);
+        System.out.println("Total Questions: " + total);
+        System.out.println("Correct Answers: " + score);
+        System.out.println("Wrong Answers: " + (total - score));
+
+        System.out.printf("Percentage: %.2f%%\n", percentage);
+
+        if (percentage >= 40) {
+            System.out.println("Result: PASS");
+        } else {
+            System.out.println("Result: FAIL");
+        }
+
+        System.out.println("================================");
+    }
+}
